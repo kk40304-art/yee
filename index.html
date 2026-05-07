@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,90 +5,113 @@
 <title>Chinese Flashcard Game</title>
 <style>
 body {
-margin:0;
-background:#d9d9d9;
-font-family:Arial,sans-serif;
+  margin:0;
+  background:#d9d9d9;
+  font-family:Arial, sans-serif;
+  color:#222;
 }
 #welcome {
-position:fixed;
-inset:0;
-background:#bdbdbd;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-z-index:10;
+  position:fixed;
+  inset:0;
+  background:#bcbcbc;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+  text-align:center;
 }
-#welcome button {
-padding:15px 30px;
-font-size:24px;
-border:none;
-border-radius:15px;
-cursor:pointer;
+#welcome button, #restartBtn {
+  padding:16px 32px;
+  font-size:24px;
+  border:none;
+  border-radius:16px;
+  cursor:pointer;
+  background:white;
 }
 #main {
-display:none;
-height:100vh;
+  display:none;
+  height:100vh;
 }
 #left {
-width:60%;
-padding:30px;
+  width:60%;
+  padding:30px;
+  box-sizing:border-box;
 }
 #right {
-width:40%;
-background:#efefef;
-padding:20px;
-overflow:auto;
-white-space:pre-line;
-font-size:20px;
-line-height:1.8;
+  width:40%;
+  background:#efefef;
+  padding:20px;
+  overflow:auto;
+  white-space:pre-line;
+  font-size:20px;
+  line-height:1.8;
+  box-sizing:border-box;
 }
 #card {
-background:white;
-border-radius:20px;
-padding:60px;
-font-size:50px;
-text-align:center;
-margin-bottom:30px;
+  background:white;
+  border-radius:24px;
+  padding:50px;
+  margin-bottom:30px;
+  text-align:center;
+  min-height:180px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.hanzi {
+  font-size:58px;
+  font-weight:bold;
+}
+.pinyin {
+  font-size:28px;
+  margin-top:10px;
+  color:#555;
 }
 .answers {
-display:flex;
-gap:20px;
+  display:flex;
+  gap:20px;
 }
 .answer {
-flex:1;
-padding:20px;
-font-size:22px;
-border:none;
-border-radius:15px;
-cursor:pointer;
-background:white;
+  flex:1;
+  padding:22px;
+  font-size:22px;
+  border:none;
+  border-radius:18px;
+  cursor:pointer;
+  background:white;
 }
 .correct { background:#77dd77 !important; }
 .wrong { background:#ff6961 !important; }
 #score {
-margin-top:20px;
-font-size:24px;
+  margin-top:20px;
+  font-size:24px;
+  text-align:center;
+}
+#restartBtn {
+  display:none;
+  margin:25px auto 0;
 }
 </style>
 </head>
-<body>
 
+<body>
 <div id="welcome">
-<h1>Welcome to Chinese Flashcard Game</h1>
-<p>Listen to the song and learn Chinese!</p>
-<button onclick="startGame()">START</button>
+  <h1>Welcome to Chinese Flashcard Game</h1>
+  <p>Listen to the song and learn Chinese!</p>
+  <button onclick="startGame()">START</button>
 </div>
 
 <div id="main">
-<div id="left">
-<div id="card"></div>
-<div class="answers" id="answers"></div>
-<div id="score"></div>
-</div>
+  <div id="left">
+    <div id="card"></div>
+    <div class="answers" id="answers"></div>
+    <div id="score"></div>
+    <button id="restartBtn" onclick="restartGame()">Restart</button>
+  </div>
 
-<div id="right">
-今天，
+  <div id="right">今天，
 jīn tiān，
 
 我們一起學中文。
@@ -268,93 +290,127 @@ yì qǐ kàn kan xīn de shì jiè～～～
 zhōng wén～～～～
 
 新的生活～～～～ ✨
-xīn de shēng huó～～～～ ✨
-</div>
+xīn de shēng huó～～～～ ✨</div>
 </div>
 
 <audio id="bgm" loop>
-<source src="1(2).mp3" type="audio/mpeg">
+  <source src="1(2).mp3" type="audio/mpeg">
 </audio>
 
 <script>
-const words = [
-{q:"生活", a:"life", o:["country","fish"]},
-{q:"時差", a:"time zone", o:["seal","city"]},
-{q:"學士", a:"bachelor", o:["master","PHD"]},
-{q:"碩士", a:"master", o:["bachelor","easy"]},
-{q:"博士", a:"PHD", o:["wild","animal"]},
-{q:"國家", a:"country", o:["city","fish"]},
-{q:"長大", a:"grow up", o:["help","seal"]},
-{q:"溝通", a:"communicate", o:["easy","country"]}
+const originalWords = [
+  {hanzi:"生活", pinyin:"shēng huó", answer:"life / to live in", options:["country","fish"]},
+  {hanzi:"時差", pinyin:"shí chā", answer:"time zone", options:["seal","city"]},
+  {hanzi:"學士", pinyin:"xué shì", answer:"bachelor", options:["master","PHD"]},
+  {hanzi:"碩士", pinyin:"shuò shì", answer:"master", options:["bachelor","easy"]},
+  {hanzi:"博士", pinyin:"bó shì", answer:"PHD", options:["wild","animal"]},
+  {hanzi:"決定", pinyin:"jué dìng", answer:"decide", options:["help","spices"]},
+  {hanzi:"出生", pinyin:"chū shēng", answer:"be born", options:["grow up","communicate"]},
+  {hanzi:"讀書", pinyin:"dú shū", answer:"study / read a book", options:["civil servant","filling"]},
+  {hanzi:"公務員", pinyin:"gōng wù yuán", answer:"civil servant", options:["international school","country"]},
+  {hanzi:"溝通", pinyin:"gōu tōng", answer:"communicate", options:["easy","country"]},
+  {hanzi:"容易", pinyin:"róng yì", answer:"easy", options:["hard work","exciting"]},
+  {hanzi:"國家", pinyin:"guó jiā", answer:"country", options:["city","fish"]},
+  {hanzi:"長大", pinyin:"zhǎng dà", answer:"grow up", options:["help","seal"]},
+  {hanzi:"國際學校", pinyin:"guó jì xué xiào", answer:"international school", options:["civil servant","time zone"]},
+  {hanzi:"幫助", pinyin:"bāng zhù", answer:"help", options:["decide","spices"]},
+  {hanzi:"辛苦", pinyin:"xīn kǔ", answer:"hard work", options:["easy","wild"]},
+  {hanzi:"餡", pinyin:"xiàn", answer:"filling", options:["fries","spices"]},
+  {hanzi:"興奮", pinyin:"xīng fèn", answer:"excited", options:["easy","hard work"]},
+  {hanzi:"QQ蛋 / 地瓜球", pinyin:"QQ dàn / dì guā qiú", answer:"sweet potato balls", options:["shawarma","fries"]},
+  {hanzi:"沙威瑪", pinyin:"shā wēi mǎ", answer:"shawarma", options:["sweet potato balls","spices"]},
+  {hanzi:"香料", pinyin:"xiāng liào", answer:"spices", options:["filling","fish"]},
+  {hanzi:"薯條", pinyin:"shǔ tiáo", answer:"fries", options:["fish","seal"]},
+  {hanzi:"魚", pinyin:"yú", answer:"fish", options:["animal","city"]},
+  {hanzi:"動物", pinyin:"dòng wù", answer:"animal", options:["wild","fish"]},
+  {hanzi:"海豹", pinyin:"hǎi bào", answer:"seal", options:["fish","animal"]},
+  {hanzi:"城市", pinyin:"chéng shì", answer:"city", options:["country","time zone"]},
+  {hanzi:"野生", pinyin:"yě shēng", answer:"wild", options:["city","easy"]}
 ];
 
-let current=0;
-let score=0;
+let words = [];
+let current = 0;
+let score = 0;
 
-function shuffle(arr){
-return arr.sort(()=>Math.random()-0.5);
+function shuffle(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
 }
 
-function startGame(){
-document.getElementById("welcome").style.display="none";
-document.getElementById("main").style.display="flex";
-const bgm=document.getElementById("bgm");
-bgm.volume=0.3;
-bgm.play();
-showQuestion();
+function startGame() {
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("main").style.display = "flex";
+  const bgm = document.getElementById("bgm");
+  bgm.volume = 0.3;
+  bgm.play();
+  restartGame(false);
 }
 
-function showQuestion(){
-if(current>=words.length){
-let finalScore=Math.round((score/words.length)*100);
-document.getElementById("card").innerHTML="Finished!";
-document.getElementById("answers").innerHTML="";
-document.getElementById("score").innerHTML=
-"Score: "+finalScore+"/100<br>"+
-(finalScore>=90?"Excellent! 🎉":"Keep going! 💪");
-return;
+function restartGame(resetAudio = true) {
+  words = shuffle(originalWords);
+  current = 0;
+  score = 0;
+  document.getElementById("score").innerHTML = "";
+  document.getElementById("restartBtn").style.display = "none";
+  if (resetAudio) {
+    const bgm = document.getElementById("bgm");
+    bgm.currentTime = 0;
+    bgm.volume = 0.3;
+    bgm.play();
+  }
+  showQuestion();
 }
 
-let w=words[current];
-document.getElementById("card").innerHTML=w.q;
+function showQuestion() {
+  if (current >= words.length) {
+    let finalScore = Math.round((score / words.length) * 100);
+    document.getElementById("card").innerHTML =
+      '<div class="hanzi">Finished!</div><div class="pinyin">Great work!</div>';
+    document.getElementById("answers").innerHTML = "";
+    document.getElementById("score").innerHTML =
+      "Score: " + finalScore + "/100<br>" +
+      (finalScore >= 90 ? "Excellent! 🎉" : "Keep going! 💪");
+    document.getElementById("restartBtn").style.display = "block";
+    return;
+  }
 
-let choices=shuffle([w.a,...w.o]);
-let html="";
+  let w = words[current];
+  document.getElementById("card").innerHTML =
+    '<div class="hanzi">' + w.hanzi + '</div>' +
+    '<div class="pinyin">' + w.pinyin + '</div>';
 
-choices.forEach(c=>{
-html+=`<button class="answer" onclick="checkAnswer(this,'${c}')">${c}</button>`;
-});
-
-document.getElementById("answers").innerHTML=html;
+  let choices = shuffle([w.answer, ...w.options]);
+  let html = "";
+  choices.forEach(c => {
+    html += `<button class="answer" onclick="checkAnswer(this, '${c.replace(/'/g, "\\'")}')">${c}</button>`;
+  });
+  document.getElementById("answers").innerHTML = html;
 }
 
-function checkAnswer(btn,choice){
-let w=words[current];
-let buttons=document.querySelectorAll(".answer");
+function checkAnswer(btn, choice) {
+  let w = words[current];
+  let buttons = document.querySelectorAll(".answer");
+  buttons.forEach(b => b.disabled = true);
 
-buttons.forEach(b=>b.disabled=true);
-
-if(choice===w.a){
-btn.classList.add("correct");
-score++;
-setTimeout(()=>{
-current++;
-showQuestion();
-},800);
-} else {
-btn.classList.add("wrong");
-buttons.forEach(b=>{
-if(b.innerText===w.a){
-b.classList.add("correct");
-}
-});
-setTimeout(()=>{
-current++;
-showQuestion();
-},1200);
-}
+  if (choice === w.answer) {
+    btn.classList.add("correct");
+    score++;
+    setTimeout(() => {
+      current++;
+      showQuestion();
+    }, 800);
+  } else {
+    btn.classList.add("wrong");
+    buttons.forEach(b => {
+      if (b.innerText === w.answer) {
+        b.classList.add("correct");
+      }
+    });
+    setTimeout(() => {
+      current++;
+      showQuestion();
+    }, 1200);
+  }
 }
 </script>
-
 </body>
 </html>
