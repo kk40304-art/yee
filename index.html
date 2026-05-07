@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chinese Flashcard Game</title>
+<style>
+body {
+margin:0;
+background:#d9d9d9;
+font-family:Arial,sans-serif;
+}
+#welcome {
+position:fixed;
+inset:0;
+background:#bdbdbd;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+#welcome button {
+padding:15px 30px;
+font-size:24px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+}
+#main {
+display:none;
+height:100vh;
+}
+#left {
+width:60%;
+padding:30px;
+}
+#right {
+width:40%;
+background:#efefef;
+padding:20px;
+overflow:auto;
+white-space:pre-line;
+font-size:20px;
+line-height:1.8;
+}
+#card {
+background:white;
+border-radius:20px;
+padding:60px;
+font-size:50px;
+text-align:center;
+margin-bottom:30px;
+}
+.answers {
+display:flex;
+gap:20px;
+}
+.answer {
+flex:1;
+padding:20px;
+font-size:22px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+background:white;
+}
+.correct { background:#77dd77 !important; }
+.wrong { background:#ff6961 !important; }
+#score {
+margin-top:20px;
+font-size:24px;
+}
+</style>
+</head>
+<body>
+
+<div id="welcome">
+<h1>Welcome to Chinese Flashcard Game</h1>
+<p>Listen to the song and learn Chinese!</p>
+<button onclick="startGame()">START</button>
+</div>
+
+<div id="main">
+<div id="left">
+<div id="card"></div>
+<div class="answers" id="answers"></div>
+<div id="score"></div>
+</div>
+
+<div id="right">
+今天，
+jīn tiān，
+
+我們一起學中文。
+wǒ men yì qǐ xué zhōng wén。
+
+新的語言，
+xīn de yǔ yán，
+
+新的生活，
+xīn de shēng huó，
+
+新的世界。✨
+xīn de shì jiè。✨
+
+（background female voice）
+新的生活～～～
+xīn de shēng huó～～～
+
+中文～～～～
+zhōng wén～～～～
+
+🎶 Verse 1
+
+現在的生活很不一樣
+xiàn zài de shēng huó hěn bù yí yàng
+
+每天都有新的方向
+měi tiān dōu yǒu xīn de fāng xiàng
+
+有時候還有時差
+yǒu shí hòu hái yǒu shí chā
+
+晚上睡不著覺啊～
+wǎn shàng shuì bù zháo jiào a～
+
+以前念國際學校
+yǐ qián niàn guó jì xué xiào
+
+現在開始學中文了
+xiàn zài kāi shǐ xué zhōng wén le
+
+想去不同的國家
+xiǎng qù bù tóng de guó jiā
+
+認識不同的人啊
+rèn shi bù tóng de rén a
+
+🎶 Pre-Chorus
+
+學中文不太容易
+xué zhōng wén bú tài róng yì
+
+可是沒有那麼辛苦
+kě shì méi yǒu nà me xīn kǔ
+
+慢慢說
+màn màn shuō
+
+慢慢聽
+màn màn tīng
+
+我們一起溝通
+wǒ men yì qǐ gōu tōng
+
+（background voice）
+一起～～～說中文～～～
+yì qǐ～～～shuō zhōng wén～～～
+
+🌟 Chorus
+
+新的城市
+xīn de chéng shì
+
+新的故事
+xīn de gù shì
+
+每天都在慢慢長大
+měi tiān dōu zài màn màn zhǎng dà
+
+吃個沙威瑪配薯條
+chī ge shā wēi mǎ pèi shǔ tiáo
+
+還有甜甜的QQ蛋
+hái yǒu tián tián de QQ dàn
+
+有時候加很多香料
+yǒu shí hòu jiā hěn duō xiāng liào
+
+世界真的很大～～～
+shì jiè zhēn de hěn dà～～～
+
+（background harmony）
+中文～～～～
+zhōng wén～～～～
+
+新的生活～～～
+xīn de shēng huó～～～
+
+🎶 Verse 2
+
+有人念學士
+yǒu rén niàn xué shì
+
+有人念碩士
+yǒu rén niàn shuò shì
+
+有人還想念到博士
+yǒu rén hái xiǎng niàn dào bó shì
+
+每天都很忙
+měi tiān dōu hěn máng
+
+有的人當公務員
+yǒu de rén dāng gōng wù yuán
+
+每天工作很辛苦
+měi tiān gōng zuò hěn xīn kǔ
+
+可是看到新的世界
+kě shì kàn dào xīn de shì jiè
+
+還是讓人很興奮
+hái shì ràng rén hěn xīng fèn
+
+🎶 Bridge（夢幻感）
+
+你在哪裡出生？
+nǐ zài nǎ lǐ chū shēng？
+
+以前常不常讀書？
+yǐ qián cháng bù cháng dú shū？
+
+有時候看看動物
+yǒu shí hòu kàn kan dòng wù
+
+看看可愛的海豹
+kàn kan kě ài de hǎi bào
+
+有些地方有很多野生動物
+yǒu xiē dì fāng yǒu hěn duō yě shēng dòng wù
+
+像電影裡的世界✨
+xiàng diàn yǐng lǐ de shì jiè✨
+
+🌟 Final Chorus（情緒拉高）
+
+新的生活～～～
+xīn de shēng huó～～～
+
+新的語言～～～
+xīn de yǔ yán～～～
+
+每天都在慢慢進步
+měi tiān dōu zài màn màn jìn bù
+
+一點點也很好
+yì diǎn diǎn yě hěn hǎo
+
+今天開始學中文
+jīn tiān kāi shǐ xué zhōng wén
+
+明天會更自然
+míng tiān huì gèng zì rán
+
+一起聊天
+yì qǐ liáo tiān
+
+一起大笑
+yì qǐ dà xiào
+
+一起看看新的世界～～～
+yì qǐ kàn kan xīn de shì jiè～～～
+
+（background choir）
+中文～～～～
+zhōng wén～～～～
+
+新的生活～～～～ ✨
+xīn de shēng huó～～～～ ✨
+</div>
+</div>
+
+<audio id="bgm" loop>
+<source src="1(2).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const words = [
+{q:"生活", a:"life", o:["country","fish"]},
+{q:"時差", a:"time zone", o:["seal","city"]},
+{q:"學士", a:"bachelor", o:["master","PHD"]},
+{q:"碩士", a:"master", o:["bachelor","easy"]},
+{q:"博士", a:"PHD", o:["wild","animal"]},
+{q:"國家", a:"country", o:["city","fish"]},
+{q:"長大", a:"grow up", o:["help","seal"]},
+{q:"溝通", a:"communicate", o:["easy","country"]}
+];
+
+let current=0;
+let score=0;
+
+function shuffle(arr){
+return arr.sort(()=>Math.random()-0.5);
+}
+
+function startGame(){
+document.getElementById("welcome").style.display="none";
+document.getElementById("main").style.display="flex";
+const bgm=document.getElementById("bgm");
+bgm.volume=0.3;
+bgm.play();
+showQuestion();
+}
+
+function showQuestion(){
+if(current>=words.length){
+let finalScore=Math.round((score/words.length)*100);
+document.getElementById("card").innerHTML="Finished!";
+document.getElementById("answers").innerHTML="";
+document.getElementById("score").innerHTML=
+"Score: "+finalScore+"/100<br>"+
+(finalScore>=90?"Excellent! 🎉":"Keep going! 💪");
+return;
+}
+
+let w=words[current];
+document.getElementById("card").innerHTML=w.q;
+
+let choices=shuffle([w.a,...w.o]);
+let html="";
+
+choices.forEach(c=>{
+html+=`<button class="answer" onclick="checkAnswer(this,'${c}')">${c}</button>`;
+});
+
+document.getElementById("answers").innerHTML=html;
+}
+
+function checkAnswer(btn,choice){
+let w=words[current];
+let buttons=document.querySelectorAll(".answer");
+
+buttons.forEach(b=>b.disabled=true);
+
+if(choice===w.a){
+btn.classList.add("correct");
+score++;
+setTimeout(()=>{
+current++;
+showQuestion();
+},800);
+} else {
+btn.classList.add("wrong");
+buttons.forEach(b=>{
+if(b.innerText===w.a){
+b.classList.add("correct");
+}
+});
+setTimeout(()=>{
+current++;
+showQuestion();
+},1200);
+}
+}
+</script>
+
+</body>
+</html>
